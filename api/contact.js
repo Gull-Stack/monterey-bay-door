@@ -7,6 +7,7 @@ import { put } from '@vercel/blob';
 // Gull-Stack/walkthru-labs → shared/lead-spam-filter.js; this is a synced copy,
 // so fix it there and re-run shared/sync-lead-spam-filter.sh, not here.
 import { classifyLead } from './lead-spam-filter.js';
+import { saveLead, markLead } from './_hoodoo-leads.js';
 import { notificationEmail, confirmationEmail, projectLabel, BIDS_EMAIL, SERVICE_EMAIL, isServiceRequest, SCOPE_LABELS, SUPPLY_LABELS, ISSUE_LABELS, URGENCY_LABELS } from './_lead-emails.js';
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
@@ -267,6 +268,20 @@ export default async function handler(req, res) {
       console.error('Lead blob log error:', e);
     }
 
+    // Same lead, in the table the Hoodoo HQ reads. Pitches and our own tests stay out.
+    const copyId = isClean ? await saveLead('monterey-bay-door', {
+      ...leadData,
+      service: `${service ? 'Service' : 'Bid'}${leadData.interest ? `: ${leadData.interest}` : ''}`,
+      message: [
+        leadData.company && `Company: ${leadData.company}`,
+        ...details.map(([label, value]) => `${label}: ${value}`),
+        planLink && `Plans: ${planLink}`,
+        photoUrls.length && `Photos sent: ${photoUrls.length}`,
+        leadData.message,
+      ].filter(Boolean).join('\n'),
+    }) : null;
+    if (copyId && !SENDGRID_API_KEY) await markLead(copyId, false, 'no_api_key');
+
     if (SENDGRID_API_KEY) {
       const emailData = { name: leadData.name, company, email: leadData.email, phone: leadData.phone, projectType, message: leadData.message, triage: triage.verdict, service, details, planLink, photos: photoUrls, urgent };
       const confirmationHtml = confirmationEmail(emailData);
@@ -313,6 +328,7 @@ export default async function handler(req, res) {
         bcc: isClean ? LEAD_BCC : undefined,
       });
       console.log(`[LEAD] name="${leadData.name}" triage=${triage.verdict} request=${leadData.request_type} notify=${notify.ok ? 'sent' : `FAILED ${notify.status} ${notify.detail}`}`);
+      if (copyId) await markLead(copyId, notify.ok, notify.ok ? '' : `email ${notify.status}`);
       if (!notify.ok) {
         console.error(`[LEAD] 🔴 notification FAILED: ${notify.status} ${notify.detail}`);
         // The lead is safe in Blob either way, but a visitor must not be told
