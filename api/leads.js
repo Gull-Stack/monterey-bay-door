@@ -4,7 +4,7 @@
 //   {action:'list',   pin}  -> {leads:[...]}  (newest first)
 
 import { list } from '@vercel/blob';
-import { checkPin, newPass } from './_pin.js';
+import { checkPin, passFor } from './_pin.js';
 
 
 export default async function handler(req, res) {
@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     if (refused) return res.status(refused.status).json({ error: refused.error });
 
     if (action === 'verify') {
-      return res.status(200).json({ ok: true, pass: newPass() });
+      return res.status(200).json({ ok: true, pass: passFor(pin) });
     }
 
     if (action === 'list') {

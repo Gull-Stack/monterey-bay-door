@@ -158,7 +158,7 @@ eleventyExcludeFromCollections: true
     hide(pinError);
     unlock(pinInput.value.trim()).catch(function (e) {
       pinError.textContent = e.message === '429'
-        ? 'Too many wrong PINs. Try again in an hour.'
+        ? 'Too many wrong PINs. Try again later.'
         : e.message === '401' ? 'Wrong PIN — try again.' : 'Something went wrong. Try again.';
       show(pinError);
     });
