@@ -4,10 +4,8 @@
 //   {action:'list',   pin}  -> {leads:[...]}  (newest first)
 
 import { list } from '@vercel/blob';
+import { checkPin } from './_pin.js';
 
-const PORTAL_PIN = process.env.PORTAL_PIN || '1630';
-// Bryce's master PIN — works on every dashboard.
-const MASTER_PIN = process.env.MASTER_PIN || '8008';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -19,9 +17,8 @@ export default async function handler(req, res) {
 
   try {
     const { action, pin } = req.body || {};
-    if (!pin || (String(pin) !== String(PORTAL_PIN) && String(pin) !== MASTER_PIN)) {
-      return res.status(401).json({ error: 'Wrong PIN' });
-    }
+    const refused = await checkPin(req, pin);
+    if (refused) return res.status(refused.status).json({ error: refused.error });
 
     if (action === 'verify') {
       return res.status(200).json({ ok: true });

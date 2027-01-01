@@ -153,7 +153,12 @@ eleventyExcludeFromCollections: true
 
   pinBtn.addEventListener('click', function () {
     hide(pinError);
-    unlock(pinInput.value.trim()).catch(function () { show(pinError); });
+    unlock(pinInput.value.trim()).catch(function (e) {
+      pinError.textContent = e.message === '429'
+        ? 'Too many wrong PINs. Try again in 15 minutes.'
+        : e.message === '401' ? 'Wrong PIN — try again.' : 'Something went wrong. Try again.';
+      show(pinError);
+    });
   });
   pinInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') pinBtn.click(); });
   document.getElementById('refresh').addEventListener('click', loadLeads);

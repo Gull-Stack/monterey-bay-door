@@ -108,7 +108,11 @@ eleventyExcludeFromCollections: true
   var savedPin = localStorage.getItem('mbd_portal_pin');
   if (savedPin) {
     post({ action: 'verify', pin: savedPin }).then(function () { show(form); })
-      .catch(function () { localStorage.removeItem('mbd_portal_pin'); show(pinGate); });
+      .catch(function (e) {
+        // Forget the PIN only when it is wrong, not on a lockout or a bad connection.
+        if (e.message === 'Wrong PIN') localStorage.removeItem('mbd_portal_pin');
+        show(pinGate);
+      });
   } else {
     show(pinGate);
   }
@@ -119,8 +123,10 @@ eleventyExcludeFromCollections: true
     post({ action: 'verify', pin: pin }).then(function () {
       localStorage.setItem('mbd_portal_pin', pin);
       show(form);
-    }).catch(function () {
-      document.getElementById('pin-error').style.display = 'block';
+    }).catch(function (e) {
+      var err = document.getElementById('pin-error');
+      err.textContent = e.message === 'Wrong PIN' ? 'Wrong PIN — try again.' : e.message;
+      err.style.display = 'block';
     });
   });
 
