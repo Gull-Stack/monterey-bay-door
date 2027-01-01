@@ -11,6 +11,7 @@ import { put, list, del } from '@vercel/blob';
 
 const VISITOR_LIMIT = 5;
 const VISITOR_WINDOW_MS = 15 * 60 * 1000;
+const VISITOR_DAY_LIMIT = 20;
 const SITE_HOUR_LIMIT = 100;
 const SITE_DAY_LIMIT = 300; // per UTC day
 const PASS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -69,6 +70,7 @@ export async function checkPin(req, pin) {
     });
     return {
       mine: seen.filter((t) => t.visitor === who && t.age < VISITOR_WINDOW_MS).length,
+      mineToday: seen.filter((t) => t.visitor === who).length,
       hour: seen.filter((t) => t.age < 60 * 60 * 1000).length,
       day: seen.length,
     };
@@ -76,14 +78,14 @@ export async function checkPin(req, pin) {
   const locked = { status: 429, error: 'Too many wrong PINs. Try again later.' };
 
   const before = await tries();
-  if (before.mine >= VISITOR_LIMIT || before.hour >= SITE_HOUR_LIMIT || before.day >= SITE_DAY_LIMIT) return locked;
+  if (before.mine >= VISITOR_LIMIT || before.mineToday >= VISITOR_DAY_LIMIT || before.hour >= SITE_HOUR_LIMIT || before.day >= SITE_DAY_LIMIT) return locked;
 
   const record = await put(`${day}${who}/${now}-${randomUUID()}.txt`, '1', {
     access: 'public',
     contentType: 'text/plain',
   });
   const after = await tries();
-  if (after.mine > VISITOR_LIMIT || after.hour > SITE_HOUR_LIMIT || after.day > SITE_DAY_LIMIT) return locked;
+  if (after.mine > VISITOR_LIMIT || after.mineToday > VISITOR_DAY_LIMIT || after.hour > SITE_HOUR_LIMIT || after.day > SITE_DAY_LIMIT) return locked;
   if (!isPin(String(pin))) return { status: 401, error: 'Wrong PIN' };
 
   await del(record.url).catch((e) => console.error('[PIN] could not clear a good try', e));
