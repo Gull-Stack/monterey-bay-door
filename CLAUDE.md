@@ -302,7 +302,7 @@ cannibalisation on "doors monterey" · reviews still open since April.
   YYYY-MM-DD/` (same store the crew portal uses; BLOB token already set).
   Wrapped so it can never break the SendGrid email path.
 - **New `/leads` dashboard** (`api/leads.js` + `src/leads/index.njk`) — PIN-
-  gated (PORTAL_PIN, 1630), lists every inquiry newest-first (date, name,
+  gated (PORTAL_PIN), lists every inquiry newest-first (date, name,
   contact, interest, message). Excluded from sitemap + robots. This is the
   "keep track" surface.
 - **8 real crew installs added.** Exported from Bryce's Photos (they were
@@ -369,7 +369,7 @@ cannibalisation on "doors monterey" · reviews still open since April.
 - 14 surviving project photos from the 6/5 batch are live under
   /assets/images/projects/ (renamed/optimized). La Bahia Hotel = the anchor
   project; ready for gallery write-ups once Tommy sends job names.
-- Crew portal confirmed live: mbdoor.com/portal, PIN 1630 → Vercel Blob +
+- Crew portal confirmed live: mbdoor.com/portal, PIN in Vercel → Vercel Blob +
   email notify. This is the primary photo-intake path going forward.
 - Notion (MBD Door + Staley client pages) updated with all of the above.
 - **Next:** GMB manager access for bryce@gullstack.com (asked since April —
@@ -415,7 +415,7 @@ cannibalisation on "doors monterey" · reviews still open since April.
 - Same-day: staleydoor.com got careers/sectors/service-area sections.
 - Verified live on www.mbdoor.com (careers 200, roll-up count 0).
 
-**Crew portal (2026-06-11, LIVE):** mbdoor.com/portal — PIN 1630
+**Crew portal (2026-06-11, LIVE):** mbdoor.com/portal — PIN in Vercel
 (PORTAL_PIN env). Phone form: job name/city/type/notes + photos
 (client-side resized to 1600px). api/project-update.js stores photos in
 Vercel Blob store `mbd-project-photos` (public,

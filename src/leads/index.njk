@@ -136,9 +136,9 @@ eleventyExcludeFromCollections: true
   }
 
   function unlock(p) {
-    return post({ action: 'verify', pin: p }).then(function () {
-      pin = p;
-      try { sessionStorage.setItem('mbd_leads_pin', p); } catch (e) {}
+    return post({ action: 'verify', pin: p }).then(function (r) {
+      pin = r.pass; // a signed pass, so the PIN itself is not kept
+      try { sessionStorage.setItem('mbd_leads_pin', pin); } catch (e) {}
       hide(gate); show(dash); loadLeads();
     });
   }
@@ -146,7 +146,10 @@ eleventyExcludeFromCollections: true
   var saved = '';
   try { saved = sessionStorage.getItem('mbd_leads_pin') || ''; } catch (e) {}
   if (saved) {
-    unlock(saved).catch(function () { show(gate); });
+    unlock(saved).catch(function (e) {
+      if (e.message === '401') { try { sessionStorage.removeItem('mbd_leads_pin'); } catch (x) {} }
+      show(gate);
+    });
   } else {
     show(gate);
   }
@@ -155,7 +158,7 @@ eleventyExcludeFromCollections: true
     hide(pinError);
     unlock(pinInput.value.trim()).catch(function (e) {
       pinError.textContent = e.message === '429'
-        ? 'Too many wrong PINs. Try again in 15 minutes.'
+        ? 'Too many wrong PINs. Try again in an hour.'
         : e.message === '401' ? 'Wrong PIN — try again.' : 'Something went wrong. Try again.';
       show(pinError);
     });

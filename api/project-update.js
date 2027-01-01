@@ -6,7 +6,7 @@
 //   {action:'finish', pin, job, photoUrls[]}                 -> uploads meta.json, sends email
 
 import { put } from '@vercel/blob';
-import { checkPin } from './_pin.js';
+import { checkPin, newPass } from './_pin.js';
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
 const FROM_EMAIL = process.env.FROM_EMAIL || 'leads@gullstack.com';
@@ -57,7 +57,7 @@ export default async function handler(req, res) {
     if (refused) return res.status(refused.status).json({ error: refused.error });
 
     if (action === 'verify') {
-      return res.status(200).json({ ok: true });
+      return res.status(200).json({ ok: true, pass: newPass() });
     }
 
     if (action === 'photo') {

@@ -107,7 +107,7 @@ eleventyExcludeFromCollections: true
 
   var savedPin = localStorage.getItem('mbd_portal_pin');
   if (savedPin) {
-    post({ action: 'verify', pin: savedPin }).then(function () { show(form); })
+    post({ action: 'verify', pin: savedPin }).then(function (r) { localStorage.setItem('mbd_portal_pin', r.pass); show(form); })
       .catch(function (e) {
         // Forget the PIN only when it is wrong, not on a lockout or a bad connection.
         if (e.message === 'Wrong PIN') localStorage.removeItem('mbd_portal_pin');
@@ -120,8 +120,8 @@ eleventyExcludeFromCollections: true
   document.getElementById('pin-btn').addEventListener('click', function () {
     var pin = document.getElementById('pin-input').value.trim();
     if (!pin) return;
-    post({ action: 'verify', pin: pin }).then(function () {
-      localStorage.setItem('mbd_portal_pin', pin);
+    post({ action: 'verify', pin: pin }).then(function (r) {
+      localStorage.setItem('mbd_portal_pin', r.pass); // a signed pass, not the PIN
       show(form);
     }).catch(function (e) {
       var err = document.getElementById('pin-error');
