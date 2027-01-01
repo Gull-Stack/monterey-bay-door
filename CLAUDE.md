@@ -19,7 +19,7 @@ access control — Hollister, CA). GullStack client site.
 # Session Log
 
 ### 2027-01-01: PIN check rebuilt for /leads/ and /portal/
-- Both PINs now come only from Vercel (`PORTAL_PIN`, `MASTER_PIN`). The code has no fallback, so a missing one never matches. `MASTER_PIN` is new; Bryce Morgan has it in the Mac Keychain. The crew PIN did not change.
+- Both PINs now come only from Vercel (`PORTAL_PIN`, `MASTER_PIN`). The code has no fallback, so a missing one never matches. `MASTER_PIN` is new; Bryce Morgan has it in the Mac Keychain.
 - `api/_pin.js` checks the PIN for `api/leads.js` and `api/project-update.js`. Wrong tries are Blob records under `pin-tries/`. Limits: 5 per visitor in 15 minutes and 20 a day, 100 an hour and 300 a day for the whole site.
 - A right PIN returns a signed 30-day pass. The pages keep the pass, not the PIN. A pass skips the limits. A change to either PIN ends every pass.
 - Do not write a PIN in this repo.
