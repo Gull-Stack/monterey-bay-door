@@ -18,6 +18,12 @@ access control — Hollister, CA). GullStack client site.
 
 # Session Log
 
+### 2026-12-31: Privacy page live
+- `/privacy` is live, linked from the footer and the request form, and in the sitemap. Bryce Morgan approved it. It says Hoodoo AI keeps a copy of each request.
+- The form link opens in a new tab, so a half-filled form is not lost.
+- The page says the public pages run no analytics. If anyone adds analytics, change the page the same day. `_site` is tracked but Vercel builds it, so it was not committed.
+- If the site starts to collect something new, update this page and its date.
+
 ### 2026-12-31: Leads are also copied to Hoodoo's leads database
 
 - Bryce asked for every client's leads in one place: https://hq.usehoodoo.ai/leads. `api/contact.js` save a copy (`api/_hoodoo-leads.js`), then mark whether the client was told. Everything the form did before still happens, and a database failure never stops the email.
