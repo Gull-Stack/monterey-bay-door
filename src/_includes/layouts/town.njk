@@ -1,0 +1,132 @@
+---
+layout: layouts/base.njk
+---
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": {{ title | dump | safe }},
+    "serviceType": {{ serviceType | dump | safe }},
+    "description": {{ description | dump | safe }},
+    "url": "https://www.mbdoor.com{{ page.url }}",
+    "provider": { "@type": "LocalBusiness", "name": "Monterey Bay Door", "url": "https://www.mbdoor.com", "telephone": {{ phone | dump | safe }}, "image": "https://www.mbdoor.com/assets/images/hero/hero-commercial-building-1920w.jpg", "address": { "@type": "PostalAddress", "streetAddress": "1630 Lana Way Bldg B", "addressLocality": "Hollister", "addressRegion": "CA", "postalCode": "95023", "addressCountry": "US" } },
+    "areaServed": [{% for a in areas %}{ "@type": "Place", "name": {{ (a + ", California") | dump | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{% for f in faq %}{ "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %}, {% endif %}{% endfor %}]
+}
+</script>
+
+<style>
+.town-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 3rem; align-items: center; }
+.town-split img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--border-radius); display: block; }
+.town-split p + p { margin-top: 1rem; }
+.town-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.town-list li { padding: 0.75rem 0; border-bottom: 1px solid #d9d9d0; }
+.town-list li:last-child { border-bottom: 0; }
+.town-faq { max-width: 800px; margin: 0 auto; }
+.town-faq details { border-bottom: 1px solid #d9d9d0; }
+.town-faq summary { cursor: pointer; padding: 1.1rem 0; font-weight: 600; color: var(--color-primary-dark); }
+.town-faq summary:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.town-faq details p { padding: 0 0 1.25rem; margin: 0; }
+.town-links { margin-top: 2rem; }
+.town-links a { color: var(--color-accent); }
+</style>
+
+<section class="hero hero-half" style="background-image: linear-gradient(rgba(5, 30, 33, 0.7), rgba(5, 30, 33, 0.7)), url('{{ heroImage }}');">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>{{ title }}</h1>
+                <p class="subheadline">{{ lead }}</p>
+                <div class="hero-actions">
+                    <a href="/contact/" class="btn btn-primary">{{ cta }}</a>
+                    <a href="tel:{{ phone }}" class="btn btn-outline">Call: {{ phone }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div class="town-split">
+            <div>
+                <h2 class="section-title">{{ introTitle }}</h2>
+                {% for p in intro %}<p>{{ p }}</p>
+                {% endfor %}
+            </div>
+            <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" width="1200" height="900">
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">{{ cardsTitle }}</h2>
+        </div>
+        <div class="cards">
+            {% for c in cards %}<div class="card">
+                <h3>{{ c.h }}</h3>
+                <p>{{ c.p }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div class="town-split" style="align-items: start;">
+            <div>
+                <h2 class="section-title">{{ jobsTitle }}</h2>
+                <ul class="town-list">
+                    {% for j in jobs %}<li><strong>{{ j.n }}</strong><br>{{ j.d }}</li>
+                    {% endfor %}
+                </ul>
+                <p style="margin-top: 1.5rem;"><a href="/projects/" style="color: var(--color-accent);">See more of our work &rarr;</a></p>
+            </div>
+            <div>
+                <h2 class="section-title">{{ nextTitle }}</h2>
+                <ul class="town-list">
+                    {% for s in send %}<li>{{ s }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background-color: var(--color-white);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" style="color: var(--color-primary-dark);">Common questions</h2>
+        </div>
+        <div class="town-faq">
+            {% for f in faq %}<details{% if loop.first %} open{% endif %}>
+                <summary>{{ f.q }}</summary>
+                <p>{{ f.a }}</p>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">{{ endTitle }}</h2>
+            <p class="section-subtitle">1630 Lana Way Bldg B, Hollister. Licensed, bonded and insured.</p>
+            <div class="hero-actions" style="justify-content: center; margin-top: 2rem;">
+                <a href="/contact/" class="btn btn-primary">{{ cta }}</a>
+                <a href="tel:{{ phone }}" class="btn btn-outline">Call: {{ phone }}</a>
+            </div>
+            <p class="town-links">{% for l in links %}<a href="{{ l.u }}" style="color: var(--color-accent-bright);">{{ l.t }}</a>{% if not loop.last %} &bull; {% endif %}{% endfor %}</p>
+        </div>
+    </div>
+</section>

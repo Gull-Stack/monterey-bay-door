@@ -18,6 +18,12 @@ access control — Hollister, CA). GullStack client site.
 
 # Session Log
 
+### 2027-01-02: Three town pages
+- New: `/services/commercial-door-repair-salinas/`, `/services/access-control-monterey-county/`, `/services/hollow-metal-doors-santa-cruz/`. Bryce Morgan asked for them. All three use `src/_includes/layouts/town.njk`; the page file holds only the words. Quote any YAML value that has a comma.
+- Linked from the footer, `/service-areas/` and `llms.txt`; the sitemap picks them up. Each has Service and FAQ schema.
+- Every claim (towns, same-day service, no travel charge, past jobs) was already on this site. Repair uses the service line, (831) 717-8624.
+- Next: a commercial locksmith page; recheck search and AI answers in about 4 weeks.
+
 ### 2027-01-01: PIN check rebuilt for /leads/ and /portal/
 - Both PINs now come only from Vercel (`PORTAL_PIN`, `MASTER_PIN`). The code has no fallback, so a missing one never matches. `MASTER_PIN` is new; Bryce Morgan has it in the Mac Keychain.
 - `api/_pin.js` checks the PIN for `api/leads.js` and `api/project-update.js`. Wrong tries are Blob records under `pin-tries/`. Limits: 5 per visitor in 15 minutes and 20 a day, 100 an hour and 300 a day for the whole site.
